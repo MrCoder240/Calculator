@@ -1,0 +1,209 @@
+/* CSS Variables for Consistent Theme */
+:root {
+    --primary: #6c63ff;
+    --primary-dark: #5a52d5;
+    --secondary: #ff6584;
+    --dark: #2d2b55;
+    --darker: #1e1e3f;
+    --light: #f9f9f9;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Global Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body Styling with Gradient Background */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--darker), var(--dark));
+    padding: 20px;
+    color: var(--light);
+}
+
+/* Main Calculator Container */
+.calculator {
+    width: 100%;
+    max-width: 400px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect for Calculator */
+.calculator:hover {
+    transform: translateY(-5px);
+}
+
+/* Display Container Styling */
+.display-container {
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* History Display (Previous Calculations) */
+.history {
+    min-height: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+    text-align: right;
+    margin-bottom: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Main Display Styling */
+.display {
+    font-size: 2.5rem;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Buttons Grid Layout */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--glass-border);
+}
+
+/* Base Button Styling */
+.btn {
+    border: none;
+    padding: 20px 10px;
+    font-size: 1.2rem;
+    background: var(--glass-bg);
+    color: var(--light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Button Hover Effects */
+.btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Button Active/Pressed State */
+.btn:active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(0.95);
+}
+
+/* Operator Button Styling */
+.operator {
+    background: rgba(108, 99, 255, 0.3);
+}
+
+.operator:hover {
+    background: rgba(108, 99, 255, 0.5);
+}
+
+/* Equals Button Styling */
+.equals {
+    background: var(--secondary);
+    color: white;
+    grid-column: span 2;
+}
+
+.equals:hover {
+    background: #ff4d6d;
+}
+
+/* Clear and Backspace Button Styling */
+.clear, .backspace {
+    background: rgba(255, 101, 132, 0.3);
+}
+
+.clear:hover, .backspace:hover {
+    background: rgba(255, 101, 132, 0.5);
+}
+
+/* Scientific Panel Grid */
+.scientific {
+    grid-column: span 4;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--glass-border);
+}
+
+/* Scientific Button Styling */
+.scientific-btn {
+    padding: 15px 5px;
+    font-size: 0.9rem;
+}
+
+/* Toggle Button for Scientific Functions */
+.toggle-scientific {
+    background: rgba(45, 43, 85, 0.5);
+    border-radius: 0 0 20px 20px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.toggle-scientific:hover {
+    background: rgba(45, 43, 85, 0.7);
+}
+
+/* Utility Class for Hiding Elements */
+.hidden {
+    display: none;
+}
+
+/* Responsive Design for Tablets and Smaller Screens */
+@media (max-width: 480px) {
+    .calculator {
+        max-width: 100%;
+    }
+    
+    .btn {
+        padding: 18px 5px;
+        font-size: 1.1rem;
+    }
+    
+    .display {
+        font-size: 2rem;
+    }
+    
+    .scientific-btn {
+        padding: 12px 5px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Responsive Design for Mobile Phones */
+@media (max-width: 350px) {
+    .btn {
+        padding: 15px 5px;
+        font-size: 1rem;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+    }
+}
